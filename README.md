@@ -1,123 +1,152 @@
-# MP Neuron Logic & Threshold Engineering
+Writing
+🧠 MP Neuron Logic & Threshold Engineering
 
-A small Python implementation of basic logic gates using the **McCulloch–Pitts (MP) artificial neuron** model.
+Design and Implementation of AND, OR, NAND, NOR and XOR Logic Gates Using McCulloch–Pitts Artificial Neurons
+� � �
+A Python-based implementation of basic logic gates using artificial neurons.
 
-This project is based on the VII Semester Neural Networks and Deep Learning activity report, *“MP Neuron Logic & Threshold Engineering: Design and Implementation of AND, OR, NAND, NOR and XOR Logic Gates Using McCulloch–Pitts Artificial Neurons.”*
-
-## Project overview
-
-An MP neuron accepts binary inputs, calculates a weighted sum, and compares that sum with a threshold:
-
-\[
-S = \sum_i w_i x_i
-\]
-
-\[
-y =
-\begin{cases}
-1, & S \geq \theta \\
-0, & S < \theta
-\end{cases}
-\]
-
-The implementation demonstrates:
-
-- AND, OR, NAND and NOR using single threshold neurons.
-- XOR using a small multi-neuron network, because XOR is not linearly separable by a single threshold neuron.
-- NOT using an inhibitory (negative-weight) connection.
-- Truth-table generation and verification for all two-input gates.
-
-## Technologies used
-
-- Python 3
-- Python standard library (`itertools`)
-
-No external packages or dataset are required.
-
-## Project structure
-
-```text
-mp-neuron-logic-threshold-engineering/
+📌 1. About the Project
+The McCulloch–Pitts (MP) neuron is one of the earliest mathematical models of an artificial neuron. It receives binary inputs, calculates a weighted sum, and compares the result with a threshold to produce a binary output (0 or 1).
+This project demonstrates the implementation of AND, OR, NAND, NOR, NOT and XOR logic gates using MP neurons.
+XOR is implemented using a multi-neuron network because it cannot be represented by a single threshold neuron.
+🎯 2. Objectives
+Understand the working principle of an MP neuron.
+Process binary inputs using weights and threshold values.
+Implement basic logic gates using artificial neurons.
+Construct XOR using a multi-neuron network.
+Generate and verify truth tables for all logic gates.
+⚙️ 3. Working Principle
+The neuron calculates the weighted sum:
+S = Σ(wᵢ × xᵢ)
+Threshold activation:
+Output = 1 when S ≥ θ
+Output = 0 when S < θ
+Where:
+xᵢ = Binary input
+wᵢ = Input weight
+S = Weighted sum
+θ = Threshold
+y = Binary output
+🧩 4. Logic Gates Implemented
+Logic Gate
+Weights
+Threshold
+AND
+(1, 1)
+2
+OR
+(1, 1)
+1
+NAND
+(-1, -1)
+-1
+NOR
+(-1, -1)
+0
+NOT
+(-1)
+0
+XOR
+Multi-neuron network
+—
+🔀 XOR Implementation
+XOR is implemented using three neuron operations:
+Hidden neuron 1 calculates OR(A, B).
+Hidden neuron 2 calculates NAND(A, B).
+Output neuron calculates AND of both hidden outputs.
+📊 5. Expected Truth Table
+A
+B
+AND
+OR
+NAND
+NOR
+XOR
+0
+0
+0
+0
+1
+1
+0
+0
+1
+0
+1
+1
+0
+1
+1
+0
+0
+1
+1
+0
+1
+1
+1
+1
+1
+0
+0
+0
+🛠️ 6. Technologies Used
+Python 3
+itertools module
+McCulloch–Pitts Artificial Neuron Model
+Neural Networks and Deep Learning Concepts
+No external Python packages or training dataset are required.
+📁 7. Project Structure
+MP-NEURON-LOGIC-AND-THRESHOLD-ENGINEERING/
+│
 ├── main.py
 ├── README.md
 ├── requirements.txt
+│
 └── docs/
-    └── nndl_divya_report.docx
-```
-
-## How to run
-
-1. Install Python 3 if it is not already installed.
-2. Download or clone this repository.
-3. Open a terminal in the project folder.
-4. Run:
-
-```bash
+    └── nndl_dhaneshwari_report.docx
+▶️ 8. How to Run the Project
+Step 1: Install Python 3.
+Step 2: Clone the repository.
+git clone https://github.com/dsbiradar/MP-NEURON-LOGIC-AND-THRESHOLD-ENGINEERING.git
+Step 3: Open the project folder in VS Code or terminal.
+Step 4: Execute the Python program.
 python main.py
-```
+The program displays the truth tables and verification results.
+✅ 9. Model Verification
+The program checks the output of each logic gate against its expected truth table.
+All four input combinations are tested for each two-input gate.
+Each correctly configured gate should produce 4/4 matching cases.
+The NOT gate is tested with both binary input values.
+🌱 10. Learning Outcomes
+Understand how artificial neurons make binary decisions.
+Learn the importance of weights and threshold values.
+Understand the difference between linearly separable and non-linearly separable functions.
+Learn why XOR requires multiple neurons.
+Gain practical experience in Python implementation.
+🔮 11. Future Scope
+Develop an interactive interface to change weights and thresholds.
+Visualize neuron decision regions.
+Compare MP neurons with trainable perceptrons.
+Extend the implementation to additional logic functions.
+📚 12. References
+W. S. McCulloch and W. Pitts, “A logical calculus of the ideas immanent in nervous activity,” The Bulletin of Mathematical Biophysics, 1943.
+F. Rosenblatt, “The perceptron: A probabilistic model for information storage and organization in the brain,” Psychological Review, 1958.
+S. Haykin, Neural Networks and Learning Machines, 3rd Edition, Pearson, 2009.
+I. Goodfellow, Y. Bengio, and A. Courville, Deep Learning, MIT Press, 2016.
+👩‍💻 13. Project Contributors
+Name
+USN
+Chaitanya
+SW23CSE032
+Dhaneshwari
+SW23CSE036
+Divyarani
+SW23CSE037
+Course: Neural Networks and Deep Learning
+Course Code: 22CS73 / 22CSL78
+Department: Computer Science & Engineering
+University: Sharnbasva University, Kalaburagi
+Academic Year: 2026–2027
 
-On some systems, use:
-
-```bash
-python3 main.py
-```
-
-## Neuron configurations
-
-| Logic gate | Weights | Threshold | Design |
-|---|---:|---:|---|
-| AND | (1, 1) | 2 | Both inputs must be 1 |
-| OR | (1, 1) | 1 | At least one input must be 1 |
-| NAND | (-1, -1) | -1 | Inverted AND |
-| NOR | (-1, -1) | 0 | Inverted OR |
-| NOT | (-1) | 0 | Inhibitory single input |
-
-### XOR network
-
-XOR is implemented in two stages:
-
-1. Hidden neuron 1 calculates `OR(A, B)`.
-2. Hidden neuron 2 calculates `NAND(A, B)`.
-3. The output neuron calculates `AND(hidden_1, hidden_2)`.
-
-This produces 1 when the two input values are different.
-
-## Expected truth table
-
-| A | B | AND | OR | NAND | NOR | XOR |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 | 1 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 |
-
-The program prints this table and checks each gate against its expected outputs. A correctly configured gate should pass all four input combinations.
-
-## Scope and limitation
-
-This is a deterministic logic demonstration. The weights and thresholds are manually selected; the program does not train a model or learn weights from a dataset. The results are truth-table verification, not accuracy measurements from a separate test dataset.
-
-## Future scope
-
-- Add an interactive interface for changing weights and thresholds.
-- Visualize decision regions.
-- Compare fixed-threshold MP neurons with trainable perceptrons.
-- Extend the implementation to more logic functions and multi-input gates.
-
-## Academic references
-
-1. W. S. McCulloch and W. Pitts, “A logical calculus of the ideas immanent in nervous activity,” *The Bulletin of Mathematical Biophysics*, vol. 5, pp. 115–133, 1943.
-2. F. Rosenblatt, “The perceptron: A probabilistic model for information storage and organization in the brain,” *Psychological Review*, vol. 65, no. 6, pp. 386–408, 1958.
-3. S. Haykin, *Neural Networks and Learning Machines*, 3rd ed. Pearson, 2009.
-4. I. Goodfellow, Y. Bengio, and A. Courville, *Deep Learning*. MIT Press, 2016.
-
-## Contributors
-
-- Chaitanya — SW23CSE032
-- Dhaneshwari — SW23CSE036
-- Divyarani — SW23CSE037
-
-**Course:** Neural Networks and Deep Learning  
-**Course code:** 22CS73 / 22CSL78  
-**Department:** Computer Science & Engineering, Sharnbasva University, Kalaburagi  
-**Academic year:** 2026–2027
+⭐
